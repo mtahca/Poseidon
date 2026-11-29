@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "poseidon-mentese",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "APNS_BUNDLE_ID": "dev.mugla.poseidon",
+    "TIMEZONE": "Europe/Istanbul"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "POSEIDON_KV",
+      "id": "8653249320ad45079fa9781c22490a73"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  }
+}

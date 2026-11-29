@@ -1,0 +1,140 @@
+{
+  "rows" : [
+    {
+      "day" : 816987600,
+      "foreca" : {
+        "day" : 816987600,
+        "detail" : "0 mm",
+        "high" : 16,
+        "low" : 9,
+        "rain" : false
+      },
+      "poseidon" : {
+        "day" : 816987600,
+        "detail" : "0 mm",
+        "high" : 15.2,
+        "low" : 6,
+        "rain" : false
+      },
+      "slots" : 8
+    },
+    {
+      "day" : 817074000,
+      "foreca" : {
+        "day" : 817074000,
+        "detail" : "7,3 mm",
+        "high" : 15,
+        "low" : 6,
+        "rain" : true
+      },
+      "mgm" : {
+        "day" : 817074000,
+        "detail" : "gökgürültülü sağanak yağışlı",
+        "high" : 16,
+        "low" : 8,
+        "rain" : true
+      },
+      "poseidon" : {
+        "day" : 817074000,
+        "detail" : "0 mm",
+        "high" : 15.1,
+        "low" : 5.7,
+        "rain" : false
+      },
+      "slots" : 8
+    },
+    {
+      "day" : 817160400,
+      "foreca" : {
+        "day" : 817160400,
+        "detail" : "2,1 mm",
+        "high" : 16,
+        "low" : 9,
+        "rain" : true
+      },
+      "mgm" : {
+        "day" : 817160400,
+        "detail" : "sağanak yağışlı",
+        "high" : 17,
+        "low" : 10,
+        "rain" : true
+      },
+      "poseidon" : {
+        "day" : 817160400,
+        "detail" : "13,8 mm",
+        "high" : 13.6,
+        "low" : 8.1,
+        "rain" : true
+      },
+      "slots" : 8
+    },
+    {
+      "day" : 817246800,
+      "foreca" : {
+        "day" : 817246800,
+        "detail" : "0 mm",
+        "high" : 14,
+        "low" : 3,
+        "rain" : false
+      },
+      "mgm" : {
+        "day" : 817246800,
+        "detail" : "parçalı bulutlu",
+        "high" : 17,
+        "low" : 3,
+        "rain" : false
+      },
+      "poseidon" : {
+        "day" : 817246800,
+        "detail" : "0 mm",
+        "high" : 12.6,
+        "low" : 3.9,
+        "rain" : false
+      },
+      "slots" : 8
+    },
+    {
+      "day" : 817333200,
+      "foreca" : {
+        "day" : 817333200,
+        "detail" : "0 mm",
+        "high" : 14,
+        "low" : 5,
+        "rain" : false
+      },
+      "mgm" : {
+        "day" : 817333200,
+        "detail" : "az bulutlu",
+        "high" : 16,
+        "low" : 6,
+        "rain" : false
+      },
+      "poseidon" : {
+        "day" : 817333200,
+        "detail" : "0 mm",
+        "high" : 12.8,
+        "low" : 4.5
+      },
+      "slots" : 6
+    },
+    {
+      "day" : 817419600,
+      "foreca" : {
+        "day" : 817419600,
+        "detail" : "0 mm",
+        "high" : 15,
+        "low" : 7,
+        "rain" : false
+      },
+      "mgm" : {
+        "day" : 817419600,
+        "detail" : "az bulutlu",
+        "high" : 16,
+        "low" : 8,
+        "rain" : false
+      },
+      "slots" : 0
+    }
+  ],
+  "saved" : 817045210.7727524
+}

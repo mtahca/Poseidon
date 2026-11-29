@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Android / Gradle
+.gradle/
+local.properties
+**/build/
+*.iml
+.idea/
+captures/
+.cxx/
+*.jks
+*.keystore
+
+# Reference screenshots
+Carrot Screenshots/
