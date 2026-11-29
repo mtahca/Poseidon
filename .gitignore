@@ -2,17 +2,6 @@
 .DS_Store
 ._*
 
-# Xcode
-xcuserdata/
-*.xcscmblueprint
-*.xccheckout
-DerivedData/
-build/
-*.hmap
-*.ipa
-*.dSYM.zip
-*.dSYM
-
 # Android / Gradle
 .gradle/
 local.properties
@@ -23,6 +12,9 @@ captures/
 .cxx/
 *.jks
 *.keystore
+*.apk
+*.aab
+*.ap_
 
 # Reference screenshots
 Carrot Screenshots/

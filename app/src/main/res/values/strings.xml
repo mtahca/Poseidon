@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Poseidon</string>
+    <string name="widget_name">Menteşe Hava Durumu</string>
+    <string name="widget_description">Poseidon ve çoklu kaynak sentezli Menteşe hava tahmini.</string>
+</resources>
