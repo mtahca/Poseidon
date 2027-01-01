@@ -4,6 +4,7 @@ struct InboxView: View {
     @ObservedObject var inbox: SummaryInbox
     @Binding var openedSummary: SummaryMessage?
     let openSettings: () -> Void
+    @State private var showingClearConfirmation = false
 
     var body: some View {
         NavigationStack {
@@ -39,6 +40,24 @@ struct InboxView: View {
             }
             .navigationTitle("Bildirimler")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if !inbox.messages.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Tümünü Sil", systemImage: "trash") {
+                            showingClearConfirmation = true
+                        }
+                    }
+                }
+            }
+            .alert("Tüm bildirimler silinsin mi?", isPresented: $showingClearConfirmation) {
+                Button("Tümünü Sil", role: .destructive) {
+                    openedSummary = nil
+                    inbox.removeAll()
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Bildirim geçmişi bu cihazdan silinecek.")
+            }
             .navigationDestination(item: $openedSummary) { message in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {

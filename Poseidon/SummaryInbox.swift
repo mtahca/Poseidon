@@ -56,6 +56,10 @@ struct SummaryMessage: Codable, Identifiable, Hashable {
     }
 
     var id: String { customID ?? "mugla.summary.\(period.rawValue).\(Int(scheduled.timeIntervalSince1970))" }
+    fileprivate var notificationRequestID: String {
+        let remotePrefix = "mugla.remote."
+        return id.hasPrefix(remotePrefix) ? String(id.dropFirst(remotePrefix.count)) : id
+    }
     var displayTitle: String { customTitle ?? period.title }
     var displayIcon: String { customIcon ?? period.icon }
 }
@@ -77,6 +81,16 @@ final class SummaryInbox: ObservableObject {
         var completed: [SummarySchedule: Date] = [:]
         var attempts: [SummarySchedule: Attempt] = [:]
         var deliveredAlertIDs: [String] = []
+
+        init() {}
+
+        init(from decoder: Decoder) throws {
+            let archive = try decoder.container(keyedBy: CodingKeys.self)
+            messages = try archive.decode([SummaryMessage].self, forKey: .messages)
+            completed = try archive.decode([SummarySchedule: Date].self, forKey: .completed)
+            attempts = try archive.decode([SummarySchedule: Attempt].self, forKey: .attempts)
+            deliveredAlertIDs = try archive.decodeIfPresent([String].self, forKey: .deliveredAlertIDs) ?? []
+        }
     }
 
     @Published private(set) var enabled: Set<SummarySchedule>
@@ -165,9 +179,21 @@ final class SummaryInbox: ObservableObject {
     func remove(_ message: SummaryMessage) {
         archive.messages.removeAll { $0.id == message.id }
         persist()
+        removeNotifications(withIDs: [message.notificationRequestID])
+    }
+
+    func removeAll() {
+        guard !archive.messages.isEmpty else { return }
+        let requestIDs = archive.messages.map(\.notificationRequestID)
+        archive.messages.removeAll()
+        persist()
+        removeNotifications(withIDs: requestIDs)
+    }
+
+    private func removeNotifications(withIDs ids: [String]) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [message.id])
-        center.removeDeliveredNotifications(withIdentifiers: [message.id])
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
     }
 
     func runForeground() async {
@@ -307,6 +333,9 @@ final class SummaryInbox: ObservableObject {
         content.body = message.text
         content.sound = .default
         try? await center.add(UNNotificationRequest(identifier: message.id, content: content, trigger: nil))
+        if !archive.messages.contains(where: { $0.id == message.id }) {
+            removeNotifications(withIDs: [message.notificationRequestID])
+        }
     }
 }
 
