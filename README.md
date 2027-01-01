@@ -4,6 +4,8 @@ Muğla'nın Menteşe ilçesi için hava durumu uygulaması. `main` dalında iPho
 
 ## Yeni Mac'te başlama
 
+Yeni bir ChatGPT/Codex projesinden devam etmek için [devir notuna ve başlangıç komutuna](DEVIR.md) bak.
+
 ```bash
 git clone https://github.com/mtahca/Poseidon.git
 cd Poseidon
