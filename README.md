@@ -2,15 +2,9 @@
 
 Muğla'nın Menteşe ilçesi için hava durumu uygulaması. `main` dalında iPhone uygulaması, iOS widget'ı, Apple Watch uygulaması ve Cloudflare Worker bulunur. Android, Glance widget ve Wear OS kodu [`android` dalında](https://github.com/mtahca/Poseidon/tree/android) yer alır.
 
-## Yeni Mac'te başlama
+## Geliştirme
 
-Yeni bir ChatGPT/Codex projesinden devam etmek için [devir notuna ve başlangıç komutuna](DEVIR.md) bak.
-
-```bash
-git clone https://github.com/mtahca/Poseidon.git
-cd Poseidon
-open Poseidon.xcodeproj
-```
+Bu Mac’te kurulum ve TestFlight dağıtımı doğrulandı. [Geliştirme notları](DEVIR.md) çalışma klasörünü, arşiv konumunu ve sonraki yükleme adımlarını içerir.
 
 Son TestFlight arşivi Xcode 27.3 ile derlendi. Xcode'da `Poseidon` şemasını ve bir iPhone simülatörünü seçip çalıştır. Projenin alt sürüm sınırları iOS 17 ve watchOS 10. Apple Watch için `PoseidonWatch`, widget için `PoseidonWidget` şemaları da bulunur.
 
@@ -30,6 +24,10 @@ TestFlight için `Poseidon` şemasından Archive al ve Organizer'da **Distribute
 | Widget ve Apple Watch | `PoseidonWidget`, `PoseidonWatch` ve `WatchSyncManager`. |
 
 Cloudflare Worker, bulut özetini ve APNs uyarılarını işletir. Yapılandırması `CloudflareWorker/wrangler.jsonc` dosyasında. Türkiye saatiyle günlük özet 09.00, haftalık özet pazar 20.00 için tanımlı. Worker üzerinde çalışmak için mevcut Cloudflare hesabına erişim gerekir. API anahtarları ve APNs özel anahtarı Cloudflare Secrets'ta yönetilir. Yerel Apple imzalama sertifikaları da Git deposunun dışında tutulur.
+
+## TestFlight 1.0 (9)
+
+1 Ocak 2027’de bu Mac’ten yüklenen `testflight-1.0-9` derlemesi Menteşe grubunda teste açıldı. iPhone’da güncelleme doğrulandı. 1.0 (8) ile aynı işlevleri içerir.
 
 ## TestFlight 1.0 (8)
 

@@ -3,6 +3,8 @@
 ._*
 
 # Xcode
+/Poseidon.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+*.xcarchive/
 xcuserdata/
 *.xcscmblueprint
 *.xccheckout
