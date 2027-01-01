@@ -12,7 +12,9 @@ open Poseidon.xcodeproj
 
 Son TestFlight arşivi Xcode 27.3 ile derlendi. Xcode'da `Poseidon` şemasını ve bir iPhone simülatörünü seçip çalıştır. Projenin alt sürüm sınırları iOS 17 ve watchOS 10. Apple Watch için `PoseidonWatch`, widget için `PoseidonWidget` şemaları da bulunur.
 
-Cihaza veya TestFlight'a derleme göndermek için Xcode'da mevcut Apple Developer ekibiyle oturum aç. Uygulamanın bundle kimliği `dev.mugla.poseidon`. İmzalama sırasında widget'ın App Group ayarını ve iOS uygulamasının push yetkisini koru. App Store Connect'teki uygulama **Muğla Poseidon**, dahili test grubu **Menteşe**. Bir sonraki yüklemede iOS, widget ve Watch hedeflerindeki derleme numaralarını birlikte artır.
+Cihaza veya TestFlight'a derleme göndermek için Xcode → Settings → Apple Accounts üzerinden mevcut Apple Developer hesabına giriş yap. `Poseidon`, `PoseidonWidget` ve `PoseidonWatch` hedeflerinde `Automatically manage signing` açık. Bu hedefler `WR23Z8D3R9` ekibini kullanır. iOS uygulamasının bundle kimliği `dev.mugla.poseidon` ve Push Notifications yetkisi açık.
+
+TestFlight için `Poseidon` şemasından Archive al ve Organizer'da **Distribute App → App Store Connect** seç. Dağıtım sertifikası yerel anahtar zincirinde bulunmadığında Xcode, hesap yetkileri uygunsa [Apple'ın bulut imzalamasını](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/) kullanabilir. App Store Connect'teki uygulama **Muğla Poseidon**, dahili test grubu **Menteşe**. Yüklemeden önce iOS, widget ve Watch hedeflerine App Store Connect'te kullanılmamış aynı derleme numarasını ver.
 
 ## Uygulamanın bölümleri
 
